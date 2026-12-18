@@ -1,0 +1,337 @@
+{
+ "id": "flashcardmaker",
+ "package": "com.roidnet.flashcardmaker",
+ "nameEn": "Flashcard Maker: Deck Builder",
+ "nameAr": "صانع البطاقات: بناء المجموعات",
+ "shortNameEn": "Flashcards",
+ "taglineEn": "Build a deck, set the next review, export it to study offline",
+ "taglineAr": "ابنِ مجموعة، حدد المراجعة القادمة، وصدّرها للدراسة دون إنترنت",
+ "descriptionEn": "Make flashcard decks for any subject: front, back, deck and the next review date, with a stack view and a CSV or PDF export for printing. Offline, no account, Arabic and English.",
+ "readmeEn": "Write a card's front and back, put it in a deck, and set when it should come back. The stack shows what is due, and the export gives you a printable sheet or a file you can carry to another device. Built for a student making their own cards: no account, no server, no analytics.",
+ "signature": "cardstack",
+ "motif": "cards",
+ "homeVariant": "stack",
+ "defaultCurrency": "USD",
+ "freeLimit": 30,
+ "private": true,
+ "palette": {
+  "paper": "#F7F7FB",
+  "ink": "#191B22",
+  "primary": "#3A4B8C",
+  "accent": "#C25E3A"
+ },
+ "record": {
+  "oneEn": "Card",
+  "oneAr": "بطاقة",
+  "manyEn": "Cards",
+  "manyAr": "بطاقات",
+  "titleField": "front",
+  "amountField": "",
+  "dateField": "due",
+  "groupField": "deck",
+  "doneField": "known"
+ },
+ "fields": [
+  {
+   "id": "front",
+   "type": "text",
+   "labelEn": "Front",
+   "labelAr": "الوجه",
+   "required": true,
+   "hintEn": "The question",
+   "hintAr": "السؤال"
+  },
+  {
+   "id": "back",
+   "type": "text",
+   "labelEn": "Back",
+   "labelAr": "الظهر",
+   "required": true,
+   "hintEn": "The answer",
+   "hintAr": "الجواب"
+  },
+  {
+   "id": "deck",
+   "type": "text",
+   "labelEn": "Deck",
+   "labelAr": "المجموعة",
+   "required": true,
+   "hintEn": "Biology, chapter 4",
+   "hintAr": "أحياء، الفصل ٤"
+  },
+  {
+   "id": "due",
+   "type": "date",
+   "labelEn": "Next review",
+   "labelAr": "المراجعة القادمة"
+  },
+  {
+   "id": "known",
+   "type": "bool",
+   "labelEn": "Known",
+   "labelAr": "معروفة",
+   "hintEn": "Answered without hesitation",
+   "hintAr": "أُجيب عنها دون تردد"
+  },
+  {
+   "id": "notes",
+   "type": "text",
+   "labelEn": "Note",
+   "labelAr": "ملاحظة",
+   "hintEn": "Why you missed it",
+   "hintAr": "لماذا أخطأت فيها"
+  }
+ ],
+ "tools": [
+  {
+   "id": "perday",
+   "titleEn": "Cards a day",
+   "titleAr": "بطاقات يومياً",
+   "bodyEn": "Cards in the deck divided by the days before the exam.",
+   "bodyAr": "بطاقات المجموعة مقسومة على الأيام قبل الامتحان.",
+   "inputs": [
+    {
+     "id": "cards",
+     "labelEn": "Cards",
+     "labelAr": "البطاقات",
+     "type": "number"
+    },
+    {
+     "id": "days",
+     "labelEn": "Days",
+     "labelAr": "الأيام",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Cards a day",
+   "resultLabelAr": "بطاقات يومياً",
+   "unit": "number",
+   "noteEn": "Thirty new cards a day is already a long session.",
+   "noteAr": "ثلاثون بطاقة جديدة يومياً جلسة طويلة أصلاً."
+  },
+  {
+   "id": "minutes",
+   "titleEn": "Minutes a session",
+   "titleAr": "دقائق الجلسة",
+   "bodyEn": "Cards times the seconds a card takes, in minutes.",
+   "bodyAr": "البطاقات مضروبة في ثواني البطاقة، بالدقائق.",
+   "inputs": [
+    {
+     "id": "cards",
+     "labelEn": "Cards",
+     "labelAr": "البطاقات",
+     "type": "number"
+    },
+    {
+     "id": "seconds",
+     "labelEn": "Seconds a card",
+     "labelAr": "ثوانٍ للبطاقة",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "factor": 0.0166667,
+   "resultLabelEn": "Minutes",
+   "resultLabelAr": "دقائق",
+   "unit": "number",
+   "noteEn": "A card you spend a minute on is a card that should be split.",
+   "noteAr": "بطاقة تصرف عليها دقيقة بطاقة يجب تقسيمها."
+  },
+  {
+   "id": "known",
+   "titleEn": "Known share",
+   "titleAr": "نسبة المعروف",
+   "bodyEn": "Known cards as a percentage of the deck.",
+   "bodyAr": "البطاقات المعروفة كنسبة من المجموعة.",
+   "inputs": [
+    {
+     "id": "known",
+     "labelEn": "Known",
+     "labelAr": "معروفة",
+     "type": "number"
+    },
+    {
+     "id": "total",
+     "labelEn": "Cards",
+     "labelAr": "البطاقات",
+     "type": "number"
+    }
+   ],
+   "formula": "yield",
+   "resultLabelEn": "Percent",
+   "resultLabelAr": "النسبة",
+   "unit": "number",
+   "noteEn": "A deck at 100% known is a deck you should stop reviewing.",
+   "noteAr": "مجموعة ١٠٠٪ معروفة مجموعة يجب التوقف عن مراجعتها."
+  },
+  {
+   "id": "remaining",
+   "titleEn": "Cards still to make",
+   "titleAr": "بطاقات متبقية للإنشاء",
+   "bodyEn": "Topics times cards per topic, minus what you have made.",
+   "bodyAr": "المواضيع مضروبة في بطاقات لكل موضوع ناقص ما أنشأته.",
+   "inputs": [
+    {
+     "id": "topics",
+     "labelEn": "Topics",
+     "labelAr": "المواضيع",
+     "type": "number"
+    },
+    {
+     "id": "per",
+     "labelEn": "Cards per topic",
+     "labelAr": "بطاقات لكل موضوع",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "resultLabelEn": "Cards",
+   "resultLabelAr": "بطاقات",
+   "unit": "number",
+   "noteEn": "Five good cards per topic beat twenty copied definitions.",
+   "noteAr": "خمس بطاقات جيدة لكل موضوع أفضل من عشرين تعريفاً منسوخاً."
+  }
+ ],
+ "content": {
+  "chapters": [
+   {
+    "id": "write",
+    "titleEn": "Write a card that works",
+    "titleAr": "اكتب بطاقة تعمل",
+    "subtitleEn": "One fact per card",
+    "subtitleAr": "حقيقة واحدة لكل بطاقة",
+    "items": [
+     {
+      "id": "one",
+      "titleEn": "One question, one answer",
+      "titleAr": "سؤال واحد وجواب واحد",
+      "bodyEn": "A card with three facts on the front is three cards that will be half-remembered. Split it: each card asks for one thing, so a miss tells you exactly what is missing.",
+      "bodyAr": "بطاقة بثلاث حقائق على وجهها ثلاث بطاقات ستُحفظ نصف حفظ. قسّمها: كل بطاقة تطلب شيئاً واحداً، فيخبرك الخطأ بما هو ناقص بدقة.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Split one multi-fact card into three",
+        "ar": "قسّم بطاقة متعددة الحقائق إلى ثلاث"
+       }
+      ]
+     },
+     {
+      "id": "why",
+      "titleEn": "Ask why, not just what",
+      "titleAr": "اسأل لماذا لا ماذا فقط",
+      "bodyEn": "'What is osmosis?' is weaker than 'why does water move into a cell with more solute?'. A why-card tests the model, and the model is what an exam question asks for.",
+      "bodyAr": "«ما هو الانتشار الغشائي؟» أضعف من «لماذا ينتقل الماء إلى خلية ذات مذاب أكثر؟». بطاقة «لماذا» تختبر النموذج، والنموذج هو ما يسأل عنه الامتحان.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Turn one what-card into a why-card",
+        "ar": "حوّل بطاقة «ماذا» إلى «لماذا»"
+       }
+      ]
+     },
+     {
+      "id": "own",
+      "titleEn": "Your words, not the book's",
+      "titleAr": "كلماتك لا كلمات الكتاب",
+      "bodyEn": "A card copied word for word tests reading aloud. Rewriting the answer in your own words is the first review, and it shows whether you understood or only recognised.",
+      "bodyAr": "البطاقة المنسوخة حرفياً تختبر القراءة بصوت عالٍ. وإعادة كتابة الجواب بكلماتك هي المراجعة الأولى، وتُظهر هل فهمت أم عرفت فقط.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Rewrite five answers in your own words",
+        "ar": "أعد كتابة خمسة أجوبة بكلماتك"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "review",
+    "titleEn": "Review that keeps cards",
+    "titleAr": "مراجعة تحفظ البطاقات",
+    "subtitleEn": "Spacing beats cramming",
+    "subtitleAr": "التوزيع أفضل من الحشو",
+    "items": [
+     {
+      "id": "due",
+      "titleEn": "Review what is due, not what is new",
+      "titleAr": "راجع المستحق لا الجديد",
+      "bodyEn": "New cards feel productive; due cards are the ones you are about to forget. Set the next review a day out, then three, then a week, and let the stack decide the session.",
+      "bodyAr": "البطاقات الجديدة تبدو مفيدة؛ والمستحقة هي التي على وشك النسيان. اضبط المراجعة القادمة بعد يوم ثم ثلاثة ثم أسبوع، ودع المجموعة تحدد الجلسة.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Set due dates for tomorrow and next week",
+        "ar": "اضبط مواعيد الغد والأسبوع القادم"
+       }
+      ]
+     },
+     {
+      "id": "hard",
+      "titleEn": "The hard card is the useful one",
+      "titleAr": "البطاقة الصعبة هي المفيدة",
+      "bodyEn": "A card you keep missing is telling you the card is badly written or the idea is not understood. Rewrite it or go back to the source; repeating it unchanged wastes the session.",
+      "bodyAr": "البطاقة التي تخطئها دائماً تخبرك أنها مكتوبة بسوء أو أن الفكرة غير مفهومة. أعد كتابتها أو ارجع إلى المصدر؛ وتكرارها كما هي يهدر الجلسة.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Rewrite the card you miss most",
+        "ar": "أعد كتابة أكثر بطاقة تخطئها"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "records",
+    "titleEn": "Decks you keep",
+    "titleAr": "مجموعات تحتفظ بها",
+    "subtitleEn": "Export and print",
+    "subtitleAr": "صدّر واطبع",
+    "items": [
+     {
+      "id": "export",
+      "titleEn": "A deck is a file, not a subscription",
+      "titleAr": "المجموعة ملف لا اشتراك",
+      "bodyEn": "Export CSV for another device or a spreadsheet, and PDF for a printable sheet with the answers on the back. Nothing is uploaded and there is no account to lose.",
+      "bodyAr": "صدّر CSV لجهاز آخر أو جدول، وPDF لورقة قابلة للطباعة بالأجوبة على الظهر. لا رفع ولا حساب يُفقد.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Export one deck as PDF",
+        "ar": "صدّر مجموعة واحدة كـPDF"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tabs": [
+  {
+   "id": "home",
+   "labelEn": "Stack",
+   "labelAr": "المجموعة",
+   "icon": "cards"
+  },
+  {
+   "id": "records",
+   "labelEn": "Cards",
+   "labelAr": "البطاقات",
+   "icon": "book"
+  },
+  {
+   "id": "tools",
+   "labelEn": "Tools",
+   "labelAr": "الأدوات",
+   "icon": "tools"
+  },
+  {
+   "id": "settings",
+   "labelEn": "Settings",
+   "labelAr": "الإعدادات",
+   "icon": "settings"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "chapters": [
+  {
+   "id": "write",
+   "titleEn": "Write a card that works",
+   "titleAr": "اكتب بطاقة تعمل",
+   "subtitleEn": "One fact per card",
+   "subtitleAr": "حقيقة واحدة لكل بطاقة",
+   "items": [
+    {
+     "id": "one",
+     "titleEn": "One question, one answer",
+     "titleAr": "سؤال واحد وجواب واحد",
+     "bodyEn": "A card with three facts on the front is three cards that will be half-remembered. Split it: each card asks for one thing, so a miss tells you exactly what is missing.",
+     "bodyAr": "بطاقة بثلاث حقائق على وجهها ثلاث بطاقات ستُحفظ نصف حفظ. قسّمها: كل بطاقة تطلب شيئاً واحداً، فيخبرك الخطأ بما هو ناقص بدقة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Split one multi-fact card into three",
+       "ar": "قسّم بطاقة متعددة الحقائق إلى ثلاث"
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "titleEn": "Ask why, not just what",
+     "titleAr": "اسأل لماذا لا ماذا فقط",
+     "bodyEn": "'What is osmosis?' is weaker than 'why does water move into a cell with more solute?'. A why-card tests the model, and the model is what an exam question asks for.",
+     "bodyAr": "«ما هو الانتشار الغشائي؟» أضعف من «لماذا ينتقل الماء إلى خلية ذات مذاب أكثر؟». بطاقة «لماذا» تختبر النموذج، والنموذج هو ما يسأل عنه الامتحان.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Turn one what-card into a why-card",
+       "ar": "حوّل بطاقة «ماذا» إلى «لماذا»"
+      }
+     ]
+    },
+    {
+     "id": "own",
+     "titleEn": "Your words, not the book's",
+     "titleAr": "كلماتك لا كلمات الكتاب",
+     "bodyEn": "A card copied word for word tests reading aloud. Rewriting the answer in your own words is the first review, and it shows whether you understood or only recognised.",
+     "bodyAr": "البطاقة المنسوخة حرفياً تختبر القراءة بصوت عالٍ. وإعادة كتابة الجواب بكلماتك هي المراجعة الأولى، وتُظهر هل فهمت أم عرفت فقط.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Rewrite five answers in your own words",
+       "ar": "أعد كتابة خمسة أجوبة بكلماتك"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "titleEn": "Review that keeps cards",
+   "titleAr": "مراجعة تحفظ البطاقات",
+   "subtitleEn": "Spacing beats cramming",
+   "subtitleAr": "التوزيع أفضل من الحشو",
+   "items": [
+    {
+     "id": "due",
+     "titleEn": "Review what is due, not what is new",
+     "titleAr": "راجع المستحق لا الجديد",
+     "bodyEn": "New cards feel productive; due cards are the ones you are about to forget. Set the next review a day out, then three, then a week, and let the stack decide the session.",
+     "bodyAr": "البطاقات الجديدة تبدو مفيدة؛ والمستحقة هي التي على وشك النسيان. اضبط المراجعة القادمة بعد يوم ثم ثلاثة ثم أسبوع، ودع المجموعة تحدد الجلسة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Set due dates for tomorrow and next week",
+       "ar": "اضبط مواعيد الغد والأسبوع القادم"
+      }
+     ]
+    },
+    {
+     "id": "hard",
+     "titleEn": "The hard card is the useful one",
+     "titleAr": "البطاقة الصعبة هي المفيدة",
+     "bodyEn": "A card you keep missing is telling you the card is badly written or the idea is not understood. Rewrite it or go back to the source; repeating it unchanged wastes the session.",
+     "bodyAr": "البطاقة التي تخطئها دائماً تخبرك أنها مكتوبة بسوء أو أن الفكرة غير مفهومة. أعد كتابتها أو ارجع إلى المصدر؛ وتكرارها كما هي يهدر الجلسة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Rewrite the card you miss most",
+       "ar": "أعد كتابة أكثر بطاقة تخطئها"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "titleEn": "Decks you keep",
+   "titleAr": "مجموعات تحتفظ بها",
+   "subtitleEn": "Export and print",
+   "subtitleAr": "صدّر واطبع",
+   "items": [
+    {
+     "id": "export",
+     "titleEn": "A deck is a file, not a subscription",
+     "titleAr": "المجموعة ملف لا اشتراك",
+     "bodyEn": "Export CSV for another device or a spreadsheet, and PDF for a printable sheet with the answers on the back. Nothing is uploaded and there is no account to lose.",
+     "bodyAr": "صدّر CSV لجهاز آخر أو جدول، وPDF لورقة قابلة للطباعة بالأجوبة على الظهر. لا رفع ولا حساب يُفقد.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Export one deck as PDF",
+       "ar": "صدّر مجموعة واحدة كـPDF"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
