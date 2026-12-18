@@ -340,7 +340,7 @@
    "front": "What is the powerhouse of the cell?",
    "back": "The mitochondrion, which makes ATP by respiration.",
    "deck": "Biology 8B",
-   "due": "2026-12-19",
+   "due": "@today",
    "known": true,
    "notes": ""
   },
@@ -349,7 +349,7 @@
    "front": "State the quadratic formula",
    "back": "x = (-b ± √(b² - 4ac)) / 2a",
    "deck": "Maths 9A",
-   "due": "2026-12-19",
+   "due": "@today",
    "known": false,
    "notes": "Write it out each time"
   },
@@ -358,7 +358,7 @@
    "front": "What ended the Cold War arms race talks in 1987?",
    "back": "The INF Treaty, signed by Reagan and Gorbachev.",
    "deck": "History 10",
-   "due": "2026-12-20",
+   "due": "@today+1",
    "known": false,
    "notes": ""
   },
@@ -367,7 +367,7 @@
    "front": "Define osmosis",
    "back": "Movement of water across a membrane from low to high solute concentration.",
    "deck": "Biology 8B",
-   "due": "2026-12-20",
+   "due": "@today+1",
    "known": false,
    "notes": ""
   },
@@ -376,7 +376,7 @@
    "front": "Translate: the experiment failed",
    "back": "فشلت التجربة",
    "deck": "Arabic 7C",
-   "due": "2026-12-21",
+   "due": "@today+2",
    "known": true,
    "notes": ""
   }
