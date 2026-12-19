@@ -31,7 +31,7 @@ No account, no server, no analytics.
 - CSV and printable PDF export
 - Arabic and English, offline
 
-Free for up to 30 cards. One purchase removes the ads and lifts that limit.
+The app holds up to 30 cards as it stands. The one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -47,7 +47,7 @@ Arabic:
 - تصدير CSV وPDF للطباعة
 - العربية والإنجليزية، دون إنترنت
 
-مجاني حتى 30 بطاقة. عملية شراء واحدة تزيل الإعلانات وترفع هذا الحد.
+يحفظ التطبيق ما يصل إلى 30 بطاقة كما هو. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع هذا الحد.
 
 ## App Store
 
@@ -63,8 +63,8 @@ Arabic:
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  flashcards,deck builder,study cards,spaced review,printable cards,offline,revision
-    AR  بطاقات تعليمية,بناء المجموعات,بطاقات المراجعة,مراجعة متباعدة,بطاقات للطباعة,دون إنترنت
+    EN  flashcards,decks,revision,memorize,printable,spaced,study,exam,offline,arabic
+    AR  بطاقات,مجموعات,مراجعة,حفظ,طباعة,متباعدة,دراسة,امتحان,دون,إنترنت,عربي
 
 ### Description
 
@@ -76,7 +76,7 @@ two blocks. No separate text is kept, so the two stores cannot drift.
 - Contains ads: yes, a banner. It is non-personalised only, and the app requests
   no tracking permission, so the page states no tracking and no ATT prompt.
 - In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the free limit of 30 cards.
+  the ads and lifts the limit of 30 cards.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
