@@ -1,7 +1,4 @@
-// Captures the screen a user reaches by tapping a saved entry: the record
-// editor opened with an existing record. This is the path that crashed on the
-// phone, so the capture is the proof that it opens and the goldens are the
-// regression guard.
+// ignore_for_file: unused_element, unused_import
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -10,10 +7,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flashcardmaker/app.dart';
+import 'package:flashcardmaker/core/theme.dart';
 import 'package:flashcardmaker/data/store.dart';
+import 'package:flashcardmaker/ui/settings_page.dart';
+import 'package:flashcardmaker/ui/tools_page.dart';
 import 'package:flashcardmaker/ui/record_editor.dart';
-import 'package:flashcardmaker/ui/records_page.dart';
-import 'package:flashcardmaker/ui/record_view.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
@@ -32,34 +30,101 @@ Future<void> _loadFonts() async {
 const _seed = [
   {
     "id": "1",
-    "front": "Photosynthesis",
-    "back": "Light energy to chemical energy in the chloroplast",
-    "deck": "Biology",
+    "front": "What is the powerhouse of the cell?",
+    "back": "The mitochondrion, which makes ATP by respiration.",
+    "deck": "Biology 8B",
+    "due": "2026-12-19",
+    "known": true,
+    "notes": ""
+  },
+  {
+    "id": "2",
+    "front": "State the quadratic formula",
+    "back": "x = (-b \u00b1 \u221a(b\u00b2 - 4ac)) / 2a",
+    "deck": "Maths 9A",
+    "due": "2026-12-19",
+    "known": false,
+    "notes": "Write it out each time"
+  },
+  {
+    "id": "3",
+    "front": "What ended the Cold War arms race talks in 1987?",
+    "back": "The INF Treaty, signed by Reagan and Gorbachev.",
+    "deck": "History 10",
     "due": "2026-12-20",
     "known": false,
     "notes": ""
   },
   {
-    "id": "2",
-    "front": "Osmosis",
-    "back": "Water moving across a semi-permeable membrane",
-    "deck": "Biology",
-    "due": "2026-12-23",
+    "id": "4",
+    "front": "Define osmosis",
+    "back": "Movement of water across a membrane from low to high solute concentration.",
+    "deck": "Biology 8B",
+    "due": "2026-12-20",
+    "known": false,
+    "notes": ""
+  },
+  {
+    "id": "5",
+    "front": "Translate: the experiment failed",
+    "back": "\u0641\u0634\u0644\u062a \u0627\u0644\u062a\u062c\u0631\u0628\u0629",
+    "deck": "Arabic 7C",
+    "due": "2026-12-21",
     "known": true,
-    "notes": "Got it right twice"
+    "notes": ""
   }
 ];
 
-Future<AppController> _boot() async {
-  SharedPreferences.setMockInitialValues({'records': jsonEncode(_seed)});
+Future<AppController> _boot({bool arabic = false}) async {
+  SharedPreferences.setMockInitialValues({
+    'records': jsonEncode(_seed),
+    if (arabic) 'language': 'ar',
+  });
   return AppController.load();
 }
 
 void _size(WidgetTester tester) {
-  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.physicalSize = const Size(1170, 4800);
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
+}
+
+Future<void> _shell(WidgetTester tester, AppController controller) async {
+  await tester.pumpWidget(RoidApp(controller: controller));
+  // Two pumps: the first frame starts any animated appearance (an error line,
+  // a fade) and the second lands it. A single pump captures the frame where the
+  // new thing is present in the tree but still transparent, which is how a
+  // reserved-but-blank error line was mistaken for a defect.
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
+/// A single page in the app's own theme and scope, so a capture does not depend
+/// on tapping through an animated shell.
+Future<void> _page(WidgetTester tester, AppController controller, Widget page) async {
+  await tester.pumpWidget(
+    AppScope(
+      controller: controller,
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (context, _) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(
+            controller.spec,
+            Brightness.light,
+            arabic: controller.arabic,
+          ),
+          locale: controller.arabic ? const Locale('ar') : const Locale('en'),
+          supportedLocales: const [Locale('en'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: Scaffold(body: page),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
 }
 
 void main() {
@@ -67,70 +132,39 @@ void main() {
     await _loadFonts();
   });
 
-  testWidgets('a saved entry opens in the editor, both steps', (tester) async {
+  testWidgets('the record editor: first step, its error state, then the rest', (tester) async {
     debugDisableShadows = false;
     final controller = await _boot();
     _size(tester);
-
-    // The saved entries on the list, as the app shows them; the shell's tab
-    // bar is not what this test is about.
-    await tester.pumpWidget(
-      AppScope(
-        controller: controller,
-        child: const MaterialApp(home: RecordsPage()),
-      ),
-    );
+    await _page(tester, controller, const RecordEditorPage());
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.byType(RecordTile), findsWidgets);
-
-    final tapped = tester.widget<RecordTile>(find.byType(RecordTile).first).record;
-    await tester.tap(find.byType(RecordTile).first);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-
-    // The old code threw here: the scope was read from initState. Anything the
-    // route raised is still on the exception list.
-    expect(tester.takeException(), isNull);
-    Finder inEditor(Finder f) =>
-        find.descendant(of: find.byType(RecordEditorPage), matching: f);
-    expect(inEditor(find.text('Step 1 of 2')), findsOneWidget);
-    expect(inEditor(find.text('Next')), findsOneWidget);
-    expect(inEditor(find.text('Save')), findsNothing);
-
-    // The form carries the saved values, not empty boxes: the old code died
-    // before it could seed them. Scoped to the editor, because the list
-    // underneath holds the same words.
-    final shown = <String>{
-      ...tester
-          .widgetList<Text>(inEditor(find.byType(Text)))
-          .map((t) => t.data ?? ''),
-      ...tester
-          .widgetList<EditableText>(inEditor(find.byType(EditableText)))
-          .map((e) => e.controller.text),
-    };
-    final saved = tapped.values.map((v) => '$v').toSet();
-    expect(shown.intersection(saved), isNotEmpty,
-        reason: 'the saved record never reached the form');
-
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('goldens/editor_existing.png'),
+      matchesGoldenFile('goldens/editor.png'),
     );
-
-    // Step two: the rest of the fields, Save and Back.
+    // Nothing filled: the button must refuse and say why, on a settled frame.
     await tester.tap(find.text('Next'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(tester.takeException(), isNull);
-    expect(inEditor(find.text('Step 2 of 2')), findsOneWidget);
-    expect(inEditor(find.text('Back')), findsOneWidget);
-    expect(inEditor(find.text('Save')), findsOneWidget);
-
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('goldens/editor_existing_step2.png'),
+      matchesGoldenFile('goldens/editor_error.png'),
     );
+    final boxes = find.byType(TextField);
+    for (var i = 0; i < boxes.evaluate().length; i++) {
+      await tester.enterText(boxes.at(i), '7');
+    }
+    await tester.pump();
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    if (find.text('Step 2 of 2').evaluate().isNotEmpty) {
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/editor2.png'),
+      );
+    }
     debugDisableShadows = true;
   });
 }

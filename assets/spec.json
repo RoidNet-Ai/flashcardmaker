@@ -380,5 +380,15 @@
    "known": true,
    "notes": ""
   }
- ]
+ ],
+ "strings": {
+  "en": {
+   "exportTitle": "Export the cards",
+   "exportBody": "One file with every card, its deck and its due date. CSV opens in a spreadsheet; PDF is the one you print."
+  },
+  "ar": {
+   "exportTitle": "تصدير البطاقات",
+   "exportBody": "ملف واحد فيه كل بطاقة ومجموعتها وتاريخ استحقاقها. CSV يفتح في جدول، وPDF هو ما تطبعه."
+  }
+ }
 }
