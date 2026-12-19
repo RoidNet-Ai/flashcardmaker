@@ -1,5 +1,5 @@
 name: flashcardmaker
-description: "A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English."
+description: "Make flashcard decks for any subject: front, back, deck and the next review date, with a stack view and a CSV or PDF export for printing."
 publish_to: 'none'
 version: 1.0.0+1
 
