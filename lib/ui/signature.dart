@@ -1615,9 +1615,7 @@ class _CardStack extends StatelessWidget {
     return _SignatureCard(
       title: arabic ? 'المجموعة' : 'The stack',
       trailing: Text(
-        arabic
-            ? '${cards.length} بطاقة'
-            : '${cards.length} ${cards.length == 1 ? 'card' : 'cards'}',
+        countedNoun(arabic, 'cardsCount', cards.length),
         style: TextStyle(fontWeight: FontWeight.w800, color: p.primary),
       ),
       child: SizedBox(

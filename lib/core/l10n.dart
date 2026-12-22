@@ -127,6 +127,12 @@ String latinDigits(String text) {
 
 /// The chrome every app in the family shares. An app's own spec adds the
 /// lines that belong to it and may override any of these.
+String countedNoun(bool arabic, String key, int n) =>
+    (arabic ? _baseAr : _baseEn).tn(key, n);
+
+final L _baseEn = L('en', baseStrings['en']!);
+final L _baseAr = L('ar', baseStrings['ar']!);
+
 const Map<String, Map<String, String>> baseStrings = {
   'en': {
     'tabHome': 'Home',
@@ -162,6 +168,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'recordsCount.two': '{n} records',
     'recordsCount.few': '{n} records',
     'recordsCount.many': '{n} records',
+    'cardsCount.one': '1 card',
+    'cardsCount.two': '{n} cards',
+    'cardsCount.few': '{n} cards',
+    'cardsCount.many': '{n} cards',
     'addRecord': 'Add',
     'editRecord': 'Edit',
     'save': 'Save',
@@ -317,6 +327,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'recordsCount.two': 'سجلان',
     'recordsCount.few': '{n} سجلات',
     'recordsCount.many': '{n} سجلاً',
+    'cardsCount.one': 'بطاقة واحدة',
+    'cardsCount.two': 'بطاقتان',
+    'cardsCount.few': '{n} بطاقات',
+    'cardsCount.many': '{n} بطاقةً',
     'addRecord': 'إضافة',
     'editRecord': 'تعديل',
     'save': 'حفظ',
