@@ -12,6 +12,7 @@ import 'package:flashcardmaker/data/store.dart';
 import 'package:flashcardmaker/ui/settings_page.dart';
 import 'package:flashcardmaker/ui/tools_page.dart';
 import 'package:flashcardmaker/ui/record_editor.dart';
+import 'package:flashcardmaker/core/clock.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
@@ -128,6 +129,10 @@ Future<void> _page(WidgetTester tester, AppController controller, Widget page) a
 }
 
 void main() {
+  // The frame is drawn on the pinned day, not on the day the capture ran.
+  setUp(() => debugPinNow(DateTime(2026, 12, 19, 9)));
+  tearDown(() => debugPinNow(null));
+
   setUpAll(() async {
     await _loadFonts();
   });
